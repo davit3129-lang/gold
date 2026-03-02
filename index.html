@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Я РЯДОМ</title>
+
+<style>
+body {
+margin:0;
+min-height:100vh;
+background:radial-gradient(circle,#2b2b2b,#0f0f0f);
+color:#c2c2c2;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+}
+#container{
+max-width:700px;
+font-size:clamp(18px,4.5vw,24px);
+line-height:1.7;
+letter-spacing:1px;
+}
+.line{
+opacity:0;
+transform:translateY(20px);
+margin-bottom:16px;
+transition:1.5s;
+}
+.line.show{
+opacity:1;
+transform:translateY(0);
+}
+button{
+margin-top:30px;
+padding:14px 22px;
+border-radius:30px;
+border:1px solid rgba(255,255,255,.2);
+background:rgba(255,255,255,.08);
+color:#d0d0d0;
+font-size:16px;
+cursor:pointer;
+}
+iframe{display:none;}
+</style>
+</head>
+<body>
+
+<div id="container"></div>
+<button id="btn">НАЖМИ ЕСЛИ ПЛОХО</button>
+
+<iframe id="music"
+src="https://youtu.be/DbnPEZVaqpw?si=9p_zu_nWF0_V2SxO"
+allow="autoplay"></iframe>
+
+<script>
+const lines=[
+"МОЯ ЗОЛОТАЯ",
+"ТЫ ВСЕГДА МОЖЕШЬ НА МЕНЯ ПОЛОЖИТЬСЯ",
+"Я РЯДОМ",
+"НЕ ЗАБЫВАЙ ЭТО",
+"ЕСЛИ ТЫ УЙДЁШЬ МНЕ БУДЕТ ОЧЕНЬ ПЛОХО",
+"ДА И ВСЕМ",
+"НЕ НАДО ДУМАТЬ О СМЕРТИ",
+"ТЫ ПРОСТО ВЫГОРЕЛА ОТ СОЦ СЕТЕЙ",
+"ОСТАВЬ ЭТО",
+"ОСТАВЬ ЭТО ПОКА НЕ БУДЕШЬ ГОТОВА ВЕРНУТЬСЯ",
+"ДА НЕ СПОРЮ",
+"Я БУДУ ПЕРЕЖИВАТЬ",
+"НО ДЛЯ МЕНЯ ВАЖНЕЕ ТЫ",
+"А НЕ МОИ ПЕРЕЖИВАНИЯ",
+"",
+"SEMPER TIBI ADSUM — TE AMO, AURUM MEUM"
+];
+
+const c=document.getElementById("container");
+lines.forEach((t,i)=>{
+const d=document.createElement("div");
+d.className="line";
+d.textContent=t;
+c.appendChild(d);
+setTimeout(()=>d.classList.add("show"),i*1800);
+});
+
+document.getElementById("btn").onclick=()=>{
+document.getElementById("music").src+="&autoplay=1";
+document.getElementById("btn").remove();
+};
+</script>
+
+</body>
+</html>
